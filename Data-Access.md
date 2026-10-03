@@ -18,6 +18,8 @@ Executes a Microsoft Graph GET request and **automatically follows `@odata.nextL
 | `WithCount` | `Switch` | No | Appends `$count=true` to the request. |
 | `WithExpand` | `String` | No | `$expand` query option. |
 | `WithSearch` | `String` | No | `$search` query option. |
+| `WithOrderBy` | `String` | No | `$orderby` query option. |
+| `WithFormat` | `String` | No | `$format` query option. |
 | `Top` | `Int` | No | `$top` page size hint. |
 | `Skip` | `Int` | No | `$skip` offset. |
 | `RetryableErrorCodes` | `Int[]` | No | HTTP status codes to retry. Default: `429`. |
@@ -47,6 +49,13 @@ $users = Get-GraphData -RequestUri '/users' `
     -WithFilter "startswith(displayName,'A')" `
     -WithCount `
     -AdditionalHeaders @{ ConsistencyLevel = 'eventual' }
+```
+
+```powershell
+# Order results and specify the response format
+$users = Get-GraphData -RequestUri '/users' `
+    -WithOrderBy 'displayName' `
+    -WithFormat 'application/json'
 ```
 
 ```powershell

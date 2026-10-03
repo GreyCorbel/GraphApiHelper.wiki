@@ -19,6 +19,8 @@ Use this command to:
 | `WithCount` | `Switch` | No | Appends `$count=true`. |
 | `WithExpand` | `String` | No | `$expand` query option. |
 | `WithSearch` | `String` | No | `$search` query option. Values not already quoted or wrapped in `()` are automatically wrapped in `"`. |
+| `WithOrderBy` | `String` | No | `$orderby` query option. |
+| `WithFormat` | `String` | No | `$format` query option. |
 | `Top` | `Int` | No | `$top` query option. |
 | `Skip` | `Int` | No | `$skip` query option. |
 | `Relative` | `Switch` | No | Return a relative path instead of an absolute URL. Strips scheme and host from absolute URIs. |
@@ -54,6 +56,14 @@ $url = New-GraphUri -Uri '/users' -WithSearch 'displayName:Alex' -WithCount
 # Preserve existing query string parameters
 $url = New-GraphUri -Uri '/users?$orderby=displayName' -Top 10
 # → https://graph.microsoft.com/v1.0/users?$orderby=displayName&$top=10
+```
+
+```powershell
+# Add order-by and format query options
+$url = New-GraphUri -Uri '/users' `
+    -WithOrderBy 'displayName' `
+    -WithFormat 'application/json'
+# → https://graph.microsoft.com/v1.0/users?$orderby=displayName&$format=application/json
 ```
 
 ```powershell
